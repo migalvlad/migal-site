@@ -52,6 +52,50 @@ nav a{color:#C9C7C3;text-decoration:none;font-weight:500;font-size:14px}nav a:ho
 .num{font-family:Unbounded,sans-serif;font-size:38px;font-weight:600}
 .step{display:flex;flex-wrap:wrap;gap:26px;align-items:center}
 .step .n{font-family:Unbounded,sans-serif;font-size:42px;font-weight:800;color:#FF5B1F;width:80px}
+.step .txt{flex:1 1 320px;min-width:0}
+.step .tag{display:inline-block;margin-top:14px}
+.demo{flex:0 0 340px;height:178px;border-radius:16px;background:#0E0F11;border:1px solid #26282C;position:relative;overflow:hidden;padding:14px;font-size:12.5px;box-shadow:inset 0 0 40px rgba(255,91,31,.04)}
+.demo .bar{font-size:11px;color:#8A8783;display:flex;justify-content:space-between;margin-bottom:10px}
+.demo .bar b{color:#FF7A45;font-weight:600}
+.demo .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3FD07F;margin-right:6px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.d1 .win{height:126px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.d1 .row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d1 .feed{display:flex;flex-direction:column;gap:7px;animation:feed 9s linear infinite}
+.d1 .row{display:flex;justify-content:space-between;gap:10px;background:#17191C;border-radius:10px;padding:8px 10px;color:#C9C7C3}
+.d1 .row i{font-style:normal;color:#6F6C68;white-space:nowrap}
+@keyframes feed{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
+.d2 .m{background:#17191C;border-radius:12px;padding:10px 12px;color:#E6E3DF;line-height:1.45;position:relative}
+.d2 .hl{background:linear-gradient(90deg,rgba(255,91,31,.38),rgba(255,91,31,.38)) no-repeat 0 100%/0 100%;animation:hl 6s ease-in-out infinite;border-radius:3px}
+@keyframes hl{0%,15%{background-size:0 100%}45%,85%{background-size:100% 100%}100%{background-size:0 100%}}
+.d2 .score{position:absolute;right:12px;bottom:-34px;background:#FF5B1F;color:#120A06;font-weight:700;border-radius:999px;padding:5px 11px;animation:pop 6s ease-in-out infinite}
+@keyframes pop{0%,45%{transform:scale(0);opacity:0}52%{transform:scale(1.15);opacity:1}58%,88%{transform:scale(1);opacity:1}100%{transform:scale(0);opacity:0}}
+.d2 .who{margin-top:44px;color:#8A8783;font-size:11.5px}
+.dchat{display:flex;flex-direction:column;gap:7px}
+.dchat .b{max-width:86%;padding:8px 11px;border-radius:13px;line-height:1.4;opacity:0}
+.dchat .me{align-self:flex-end;background:#FF5B1F;color:#120A06;border-radius:13px 13px 3px 13px;font-weight:500}
+.dchat .th{align-self:flex-start;background:#24262A;color:#E6E3DF;border-radius:13px 13px 13px 3px}
+.dchat .typing{align-self:flex-end;background:#2A1A12;border-radius:13px;padding:8px 12px;opacity:0;display:flex;gap:4px}
+.dchat .typing i{width:5px;height:5px;border-radius:50%;background:#FF7A45;animation:dot 1s infinite}
+.dchat .typing i:nth-child(2){animation-delay:.15s}.dchat .typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-3px);opacity:.5}}
+.s1{animation:s1 8s infinite}.s2{animation:s2 8s infinite}.s3{animation:s3 8s infinite}.s4{animation:s4 8s infinite}
+@keyframes s1{0%,8%{opacity:0;transform:translateY(6px)}12%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes s2{0%,20%{opacity:0;transform:translateY(6px)}26%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes s3{0%,40%{opacity:0;transform:translateY(6px)}46%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes s4{0%,62%{opacity:0;transform:translateY(6px)}68%,92%{opacity:1;transform:none}100%{opacity:0}}
+.ty1{animation:ty1 8s infinite}@keyframes ty1{0%,12%{opacity:0}14%,24%{opacity:1}26%,100%{opacity:0}}
+.ty2{animation:ty2 8s infinite}@keyframes ty2{0%,50%{opacity:0}52%,66%{opacity:1}68%,100%{opacity:0}}
+.rx{position:relative}
+.rx::after{content:"👍";position:absolute;right:-8px;bottom:-12px;font-size:15px;background:#1B1D20;border:1px solid #2E3034;border-radius:999px;padding:1px 5px;animation:rxp 8s infinite}
+@keyframes rxp{0%,30%{transform:scale(0)}35%{transform:scale(1.3)}40%,92%{transform:scale(1)}100%{transform:scale(0)}}
+.d5 .cal{display:grid;grid-template-columns:42px 1fr;gap:6px 8px;font-size:11.5px;color:#6F6C68}
+.d5 .slot{height:24px;border-radius:7px;background:#17191C;border:1px dashed #2A2C2F}
+.d5 .ev{height:24px;border-radius:7px;background:linear-gradient(90deg,#FF5B1F,#FF7A45);color:#120A06;font-weight:700;display:flex;align-items:center;padding:0 9px;animation:ev 6s ease-in-out infinite;transform-origin:left}
+@keyframes ev{0%,20%{transform:scaleX(0);opacity:0}32%,88%{transform:scaleX(1);opacity:1}100%{opacity:0}}
+.d5 .ok{margin-top:10px;color:#3FD07F;font-weight:600;font-size:12px;animation:ok 6s infinite}
+@keyframes ok{0%,36%{opacity:0}42%,88%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.demo *{animation:none!important;opacity:1!important;transform:none!important}}
 .tag{font-size:13px;color:#FFB08C;background:rgba(255,91,31,.08);border:1px solid rgba(255,91,31,.25);border-radius:14px;padding:12px 16px;line-height:1.5;flex:0 1 300px}
 .shot{border-radius:18px;border:1px solid #2A2C2F;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,91,31,.08)}
 .shot img{display:block;width:100%;height:auto}
@@ -150,6 +194,8 @@ details p{margin:0 0 24px;color:#A9A7A3;font-size:16px;line-height:1.65;max-widt
  .step{flex-direction:column;align-items:flex-start;gap:14px;padding:24px}
  .step .n{font-size:34px;width:auto}
  .step .tag{flex:none;width:100%}
+ .demo{flex:none;width:100%}
+ .step .txt{flex:none;width:100%}
  .ui{min-height:0;border-radius:16px}
  .ui-side{display:none}
  .ui-main{padding:16px 14px}
@@ -243,12 +289,9 @@ details p{margin:0 0 24px;color:#A9A7A3;font-size:16px;line-height:1.65;max-widt
 <p style="color:#F3F1EE;font-size:17px;line-height:1.6;margin:14px auto 0;max-width:760px;font-weight:600">MAGMA приводит тех, кто уже ищет решение и сам написал об этом. Вы общаетесь с людьми, которым нужны прямо сейчас.</p>
 </div></div></section>
 
-<section class="sec"><div class="wrap"><div class="k">Кого находит ИИ</div><h2 style="max-width:900px">Люди, которым нужны вы, уже пишут об этом</h2>
-<div class="grid swipe" style="margin-top:44px"><div class="card"><div class="u" style="font-size:40px;font-weight:800;color:#FF5B1F">01</div><p style="color:#E6E3DF;font-size:17px;font-weight:600;margin-top:14px">Менеджеры не дожимают, конверсия упала</p></div><div class="card"><div class="u" style="font-size:40px;font-weight:800;color:#FF5B1F">02</div><p style="color:#E6E3DF;font-size:17px;font-weight:600;margin-top:14px">Собственник продаёт сам и упёрся в потолок</p></div><div class="card"><div class="u" style="font-size:40px;font-weight:800;color:#FF5B1F">03</div><p style="color:#E6E3DF;font-size:17px;font-weight:600;margin-top:14px">Нет CRM, скриптов и контроля</p></div></div>
-<p class="muted" style="margin-top:22px;font-size:15px">Где ищем: чаты собственников, предпринимателей, нетворкинг.</p></div></section>
 
 <section class="sec" id="how"><div class="wrap"><div class="k">Как работает платформа</div><h2>От сообщения в чате до созвона, без вашего участия</h2>
-<div class="swipe" style="display:flex;flex-direction:column;gap:14px;margin-top:48px"><div class="card step"><div class="n">01</div><div style="flex:1 1 320px;min-width:0"><div class="u" style="font-size:20px;font-weight:600">Слушаем тысячи бизнес-чатов</div><p>Платформа круглосуточно читает открытые чаты, где сидят ваши клиенты: чаты собственников, предпринимателей, нетворкинг.</p></div><div class="tag">3 800+ чатов и 17+ млн участников уже в работе</div></div><div class="card step"><div class="n">02</div><div style="flex:1 1 320px;min-width:0"><div class="u" style="font-size:20px;font-weight:600">ИИ находит людей с болью</div><p>Claude читает каждое сообщение и оценивает: есть ли у человека задача, которую решаете именно вы. Случайных людей отсеивает.</p></div><div class="tag">Оценка боли от 1 до 10, в базу попадают лучшие</div></div><div class="card step"><div class="n">03</div><div style="flex:1 1 320px;min-width:0"><div class="u" style="font-size:20px;font-weight:600">Пишет как живой человек</div><p>Не рассылка, а личное сообщение: приветствие отдельно, потом 2-3 коротких строки про его дело и один вопрос по делу.</p></div><div class="tag">До 27% отвечают на первое сообщение</div></div><div class="card step"><div class="n">04</div><div style="flex:1 1 320px;min-width:0"><div class="u" style="font-size:20px;font-weight:600">Ведёт диалог и дожимает</div><p>ИИ-менеджер отвечает за пару минут в любое время, выясняет задачу, снимает возражения. Молчунам через день пишет мягкое второе касание.</p></div><div class="tag">Работает 24/7 по вашему брифу и ценам</div></div><div class="card step"><div class="n">05</div><div style="flex:1 1 320px;min-width:0"><div class="u" style="font-size:20px;font-weight:600">Ставит созвон в ваш календарь</div><p>Тёплый лид с полной перепиской попадает в CRM, а встреча в календарь. Вам остаётся провести разговор и закрыть сделку.</p></div><div class="tag">Лид, переписка и время созвона в кабинете</div></div></div><div class="hint" style="display:none;gap:8px;align-items:center;justify-content:center;font-size:12px;color:#6F7174;margin-top:2px">листайте вбок <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div></section>
+<div class="swipe" style="display:flex;flex-direction:column;gap:14px;margin-top:48px"><div class="card step"><div class="n">01</div><div class="txt"><div class="u" style="font-size:20px;font-weight:600">Слушаем тысячи бизнес-чатов</div><p>Платформа круглосуточно читает открытые чаты, где сидят ваши клиенты: чаты собственников, предпринимателей, нетворкинг.</p><div class="tag">3 800+ чатов и 17+ млн участников уже в работе</div></div><div class="demo d1" aria-hidden="true"><div class="bar"><span><span class="live"></span>читаем чаты</span><b>3 800+</b></div><div class="win"><div class="feed"><div class="row"><span>Собственники</span><i>+8 сообщ.</i></div><div class="row"><span>Предприниматели</span><i>+45 сообщ.</i></div><div class="row"><span>Бизнес-чат</span><i>+82 сообщ.</i></div><div class="row"><span>Нетворкинг</span><i>+29 сообщ.</i></div><div class="row"><span>Предприниматели города</span><i>+66 сообщ.</i></div><div class="row"><span>Бизнес-нетворкинг</span><i>+13 сообщ.</i></div><div class="row"><span>Чат собственников</span><i>+50 сообщ.</i></div><div class="row"><span>Фриланс и заказы</span><i>+87 сообщ.</i></div><div class="row"><span>Собственники</span><i>+8 сообщ.</i></div><div class="row"><span>Предприниматели</span><i>+45 сообщ.</i></div><div class="row"><span>Бизнес-чат</span><i>+82 сообщ.</i></div><div class="row"><span>Нетворкинг</span><i>+29 сообщ.</i></div><div class="row"><span>Предприниматели города</span><i>+66 сообщ.</i></div><div class="row"><span>Бизнес-нетворкинг</span><i>+13 сообщ.</i></div><div class="row"><span>Чат собственников</span><i>+50 сообщ.</i></div><div class="row"><span>Фриланс и заказы</span><i>+87 сообщ.</i></div></div></div></div></div><div class="card step"><div class="n">02</div><div class="txt"><div class="u" style="font-size:20px;font-weight:600">ИИ находит людей с болью</div><p>Claude читает каждое сообщение и оценивает: есть ли у человека задача, которую решаете именно вы. Случайных людей отсеивает.</p><div class="tag">Оценка боли от 1 до 10, в базу попадают лучшие</div></div><div class="demo d2" aria-hidden="true"><div class="bar"><span>Собственники</span><b>ИИ оценивает</b></div><div class="m"><span class="hl">Менеджеры сливают заявки, конверсия упала вдвое</span><span class="score">боль 9/10</span></div><div class="who">Попадает в базу. Случайные люди отсеяны.</div></div></div><div class="card step"><div class="n">03</div><div class="txt"><div class="u" style="font-size:20px;font-weight:600">Пишет как живой человек</div><p>Не рассылка, а личное сообщение: приветствие отдельно, потом 2-3 коротких строки про его дело и один вопрос по делу.</p><div class="tag">До 27% отвечают на первое сообщение</div></div><div class="demo" aria-hidden="true"><div class="bar"><span>личное сообщение</span><b>как человек</b></div><div class="dchat"><div class="typing ty1"><i></i><i></i><i></i></div><div class="b me s1">Иван, привет 👋🏻</div><div class="b me s2">Заявки сейчас кто обрабатывает, вы сами или менеджеры?</div><div class="b th s3">Менеджеры, но конверсия упала вдвое</div></div></div></div><div class="card step"><div class="n">04</div><div class="txt"><div class="u" style="font-size:20px;font-weight:600">Ведёт диалог и дожимает</div><p>ИИ-менеджер отвечает за пару минут в любое время, выясняет задачу, снимает возражения. Молчунам через день пишет мягкое второе касание.</p><div class="tag">Работает 24/7 по вашему брифу и ценам</div></div><div class="demo" aria-hidden="true"><div class="bar"><span>диалог ведёт ИИ</span><b>24/7</b></div><div class="dchat"><div class="b th s1 rx">Менеджеры, но конверсия упала вдвое</div><div class="typing ty2"><i></i><i></i><i></i></div><div class="b me s4">Понимаю. Давайте покажу, как это решают у похожих компаний, 15 минут. Завтра в 12:00 или в 16:00?</div></div></div></div><div class="card step"><div class="n">05</div><div class="txt"><div class="u" style="font-size:20px;font-weight:600">Ставит созвон в ваш календарь</div><p>Тёплый лид с полной перепиской попадает в CRM, а встреча в календарь. Вам остаётся провести разговор и закрыть сделку.</p><div class="tag">Лид, переписка и время созвона в кабинете</div></div><div class="demo d5" aria-hidden="true"><div class="bar"><span>ваш календарь</span><b>завтра</b></div><div class="cal"><span>11:00</span><div class="slot"></div><span>12:00</span><div class="ev">Созвон · Иван</div><span>13:00</span><div class="slot"></div></div><div class="ok">✓ Лид и переписка в CRM</div></div></div></div><div class="hint" style="display:none;gap:8px;align-items:center;justify-content:center;font-size:12px;color:#6F7174;margin-top:2px">листайте вбок <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div></section>
 
 <section class="sec" id="cabinet"><div class="wrap"><div class="k">Личный кабинет</div><h2 style="max-width:900px">Всё видно. Каждый лид, каждое сообщение</h2>
 <p class="muted" style="font-size:17px;line-height:1.6;max-width:720px;margin:18px 0 0">Отдельный кабинет со своим доступом: кто ответил, кто ждёт ответа, о чём говорят, сколько созвонов назначено. Любой диалог можно забрать себе одной кнопкой.</p>
