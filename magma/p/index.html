@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>MAGMA</title>
+<style>html,body{margin:0;background:#0C0D0E;height:100%}.l{position:fixed;inset:0;display:grid;place-items:center}
+.l i{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,91,31,.25);border-top-color:#FF5B1F;animation:s 0.8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}</style></head>
+<body><div class="l"><i></i></div>
+<script>
+(function(){
+  var k = new URLSearchParams(location.search).get("k") || "";
+  if (!/^[0-9a-f]{6,16}$/.test(k)) { location.replace("/magma/"); return; }
+  fetch("https://migal-leadgen-production.up.railway.app/s/" + k)
+    .then(function(r){ if (!r.ok) throw 0; return r.text(); })
+    .then(function(h){ document.open(); document.write(h); document.close(); })
+    .catch(function(){ location.replace("/magma/"); });
+})();
+</script></body></html>
