@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAGMA для ниши «Дизайн приложений»: клиенты из Telegram</title>
+<meta name="description" content="«Нужен UX/UI для приложения», «кто соберёт MVP», «интерфейс не нравится пользователям»: ИИ находит эти запросы в чатах стартапов и предпринимателей и пишет первым.">
+<meta property="og:title" content="MAGMA для ниши «Дизайн приложений»: клиенты из Telegram">
+<meta property="og:description" content="«Нужен UX/UI для приложения», «кто соберёт MVP», «интерфейс не нравится пользователям»: ИИ находит эти запросы в чатах стартапов и предпринимателей и пишет первым.">
+<meta property="og:image" content="/magma/img/cabinet-inbox.webp">
+<link rel="icon" type="image/png" sizes="64x64" href="/magma/img/favicon-64.png"><link rel="icon" type="image/png" sizes="32x32" href="/magma/img/favicon-32.png"><link rel="apple-touch-icon" href="/magma/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#0C0D0E;color:#F3F1EE;font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#FF7A45}a:hover{color:#FFB08C}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.u{font-family:Unbounded,sans-serif}
+.k{font-size:13px;font-weight:700;letter-spacing:.14em;color:#FF7A45;text-transform:uppercase}
+h1,h2,h3{font-family:Unbounded,sans-serif;margin:0}
+h2{font-weight:600;font-size:clamp(28px,3.6vw,46px);line-height:1.12;margin-top:18px}
+section{position:relative}
+.sec{padding:110px 0 30px}
+.btn{display:inline-block;background:#FF5B1F;color:#120A06;text-decoration:none;font-weight:700;border-radius:999px;padding:18px 30px;font-size:16px;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{color:#120A06;transform:translateY(-2px);box-shadow:0 18px 50px rgba(255,91,31,.45)}
+.ghost{display:inline-block;color:#F3F1EE;text-decoration:none;font-weight:600;font-size:16px;padding:18px 24px;border-radius:999px;border:1px solid #34363A}
+.ghost:hover{color:#fff;border-color:#FF7A45}
+.card{border:1px solid #25272A;background:#121315;border-radius:22px;padding:28px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:rgba(255,91,31,.55);transform:translateY(-3px)}
+.card p{color:#A9A7A3;line-height:1.6;margin:10px 0 0;font-size:15px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.muted{color:#A9A7A3}
+.glow{position:absolute;border-radius:50%;pointer-events:none;animation:glow 7s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.08)}}
+@keyframes feed{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;animation:blink 1.6s infinite}
+nav a{color:#C9C7C3;text-decoration:none;font-weight:500;font-size:14px}nav a:hover{color:#fff}
+.panel{border:1px solid #2A2C2F;background:linear-gradient(180deg,#16181A,#0F1011);border-radius:24px;padding:22px;box-shadow:0 40px 120px rgba(0,0,0,.55)}
+.feedbox{height:236px;overflow:hidden;margin-top:16px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+.feed{display:flex;flex-direction:column;gap:10px;animation:feed 26s linear infinite}
+.fi{display:flex;gap:12px;background:#1A1C1F;border:1px solid #25272A;border-radius:14px;padding:12px 14px}
+.fi .av{flex:none;width:34px;height:34px;border-radius:50%;background:#2A2C2F;display:grid;place-items:center;font-size:13px;font-weight:700;color:#FFB08C}
+.fi .m{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#9A9C9F}.fi .m b{color:#FF7A45}
+.fi .t{font-size:14px;line-height:1.4;margin-top:4px;color:#E6E3DF}
+.msg{padding:10px 14px;font-size:14px;max-width:86%;animation:rise .7s ease-out both}
+.me{align-self:flex-end;background:#FF5B1F;color:#120A06;border-radius:16px 16px 4px 16px;font-weight:500}
+.them{align-self:flex-start;background:#24262A;border-radius:16px 16px 16px 4px}
+.booked{align-self:center;display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:#3FD07F;background:rgba(63,208,127,.1);border:1px solid rgba(63,208,127,.3);padding:8px 14px;border-radius:999px;animation:rise .7s ease-out both}
+.num{font-family:Unbounded,sans-serif;font-size:38px;font-weight:600}
+.step{display:flex;flex-wrap:wrap;gap:26px;align-items:center}
+.step .n{font-family:Unbounded,sans-serif;font-size:42px;font-weight:800;color:#FF5B1F;width:80px}
+.tag{font-size:13px;color:#FFB08C;background:rgba(255,91,31,.08);border:1px solid rgba(255,91,31,.25);border-radius:14px;padding:12px 16px;line-height:1.5;flex:0 1 300px}
+.shot{border-radius:18px;border:1px solid #2A2C2F;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,91,31,.08)}
+.shot img{display:block;width:100%;height:auto}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 18px}
+.tabs button{font:inherit;font-weight:600;font-size:14px;padding:11px 18px;border-radius:999px;border:1px solid #34363A;background:transparent;color:#C9C7C3;cursor:pointer}
+.tabs button[aria-selected=true]{background:#F3F1EE;color:#0C0D0E;border-color:#F3F1EE}
+table{width:100%;min-width:640px;border-collapse:collapse;font-size:15px}
+td,th{padding:18px 20px;border-bottom:1px solid #1E2022;text-align:left}
+th{color:#9A9C9F;font-weight:600}
+.mg{background:rgba(255,91,31,.07)}
+.calc{display:flex;flex-wrap:wrap;gap:20px}
+.calc .in{flex:1 1 420px;min-width:0}
+.calc .res{flex:1 1 420px;min-width:0;border-radius:24px;padding:34px;background:linear-gradient(150deg,rgba(255,91,31,.18),#121315 70%);border:1px solid rgba(255,91,31,.4)}
+.fld{margin-bottom:26px}
+.fld label{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:12px}
+.fld label output{font-family:Unbounded,sans-serif;color:#FF7A45;font-weight:600}
+input[type=range]{width:100%;accent-color:#FF5B1F;height:28px}
+.big{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(34px,4vw,52px);line-height:1;color:#F3F1EE}
+.rrow{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
+.rrow b{font-family:Unbounded,sans-serif;font-weight:600;white-space:nowrap}
+.price{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
+.pc{flex:1 1 520px;min-width:0;position:relative;border-radius:28px;padding:40px;background:linear-gradient(150deg,#FF5B1F 0%,#D34B2E 55%,#7A2410 100%);color:#120A06;overflow:hidden}
+.pc li{display:flex;gap:10px;font-weight:600;font-size:15px;line-height:1.4}
+.pc ul{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 24px}
+.gc{flex:1 1 360px;min-width:0;border:1px solid #2A2C2F;background:#121315;border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:16px}
+details{border-bottom:1px solid #25272A}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font-weight:600;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary span{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid #34363A;display:grid;place-items:center;color:#FF7A45;font-size:20px;transition:transform .25s}
+details[open] summary span{transform:rotate(45deg)}
+details p{margin:0 0 24px;color:#A9A7A3;font-size:16px;line-height:1.65;max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{display:inline-block;padding:11px 16px;border-radius:999px;border:1px solid #2A2C2F;background:#121315;color:#E6E3DF;text-decoration:none;font-size:14px;font-weight:500}
+.chips a:hover{border-color:#FF5B1F;color:#fff}
+.ui{border:1px solid #2A2C2F;border-radius:18px;background:#0B0A09;display:flex;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,91,31,.08);min-height:520px}
+.ui-side{flex:none;width:58px;border-right:1px solid #1E1B19;background:#0F0C0A;display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 0}
+.ui-side i{width:22px;height:22px;border-radius:7px;background:#1F1B18;display:block}.ui-side i.on{background:#FF5B1F}
+.ui-main{flex:1;min-width:0;padding:22px 26px}
+.ui-h{font-family:Unbounded,sans-serif;font-weight:800;font-size:22px;letter-spacing:.02em;text-transform:uppercase}.ui-h span{color:#FF7A45}
+.ui-chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.ui-chips b{font-weight:600;font-size:12.5px;padding:7px 12px;border-radius:10px;border:1px solid #2A2522;color:#E6E3DF}.ui-chips b.on{background:#F3F1EE;color:#120A06;border-color:#F3F1EE}.ui-chips b.al{border-color:#E5484D;color:#FF8A8A}
+.ui-row{display:flex;gap:12px;padding:13px 14px;border-top:1px solid #1E1B19;align-items:flex-start}.ui-row:first-child{border-top:0}
+.ui-av{flex:none;width:34px;height:34px;border-radius:50%;background:#1F1B18;display:grid;place-items:center;font-size:12px;font-weight:700}.ui-av.hot{background:#FF5B1F;color:#120A06}
+.ui-list{border:1px solid #1E1B19;border-radius:14px;overflow:hidden}
+.ui-last{font-size:13.5px;color:#CFC6C0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}.ui-last em{font-style:normal;color:#FFB37A}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid #3A322D;color:#CFC6C0;margin:6px 6px 0 0}
+.pill.bad{border-color:rgba(229,72,77,.5);color:#FF8A8A}.pill.ok{border-color:rgba(63,208,127,.5);color:#3FD07F}.pill.warm{border-color:rgba(255,176,140,.5);color:#FFB08C}
+.ui-thread{display:flex;flex-direction:column;gap:8px;max-width:640px}
+.ui-thread div{padding:10px 14px;font-size:14px;line-height:1.45;max-width:80%}
+.ui-thread .me{color:#F3F1EE;font-weight:400;align-self:flex-end;background:#3A1C10;border:1px solid #5A2A16;border-radius:14px 14px 4px 14px}
+.ui-thread .them{align-self:flex-start;background:#1C1916;border:1px solid #2A2522;border-radius:14px 14px 14px 4px}
+.ui-thread small{display:block;font-size:11px;color:#8A7F76;margin-top:4px}
+.ui-cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ui-cal .d{font-size:12px;color:#9A8F86;text-align:center;padding-bottom:6px}.ui-cal .d b{display:block;font-family:Unbounded,sans-serif;font-size:18px;color:#F3F1EE}
+.ui-ev{border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.35;background:rgba(255,91,31,.12);border:1px solid rgba(255,91,31,.35);margin-bottom:6px}
+.ui-ev b{display:block;color:#FFB08C}.ui-ev.ok{background:rgba(63,208,127,.1);border-color:rgba(63,208,127,.35)}.ui-ev.ok b{color:#3FD07F}
+.ui-pane{display:none}.ui-pane.on{display:block}
+.tg{display:inline-flex;gap:10px;align-items:center;border:1px solid rgba(42,171,238,.45);background:rgba(42,171,238,.08);border-radius:16px;padding:14px 18px;margin-top:26px;max-width:580px;font-size:14.5px;line-height:1.5;color:#D7ECF8}
+.pt{flex:1 1 300px;min-width:0;border:1px solid #2A2C2F;background:#121315;border-radius:28px;padding:36px;display:flex;flex-direction:column}
+.pt ul{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:10px}.pt li{display:flex;gap:10px;font-size:15px;color:#D9D6D2;line-height:1.4}
+@media(max-width:700px){nav{display:none!important}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.mbar{display:none}
+.hdr .short{display:none}
+@media(max-width:700px){
+ .wrap{padding:0 18px}
+ .sec{padding:64px 0 10px}
+ h2{font-size:27px;line-height:1.16;margin-top:12px}
+ .k{font-size:11.5px}
+ .hdr{position:sticky;top:0;z-index:30;flex-wrap:nowrap!important;padding-top:12px!important;padding-bottom:12px!important;background:rgba(12,13,14,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.06);max-width:none}
+ .hdr .by{display:none}
+ .hdr .btn{padding:10px 16px!important;font-size:13px!important}
+ .hdr .long{display:none}.hdr .short{display:inline}
+ .hero{padding-top:26px!important;padding-bottom:54px!important;gap:36px!important}
+ .hero h1{font-size:38px!important;line-height:1.08!important;margin-top:20px!important}
+ .hero p.lead{font-size:16.5px!important;margin-top:18px!important}
+ .hero .cta{display:grid!important;grid-template-columns:1fr;gap:10px!important}
+ .hero .cta a{text-align:center}
+ .hero .tg{margin-top:20px;padding:11px 15px}
+ .hero .stats{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px!important;margin-top:28px!important}
+ .hero .stats>div{background:#121315;border:1px solid #232528;border-radius:16px;padding:14px 12px}
+ .hero .stats .u{font-size:19px!important}.hero .stats .muted{font-size:11.5px!important;line-height:1.3}
+ .panel{padding:16px;border-radius:20px}
+ .feedbox{height:200px}
+ .fi .t{font-size:13.5px}
+ .msg{font-size:13.5px}
+ .nums{grid-template-columns:1fr 1fr!important;gap:22px 16px!important}
+ .num{font-size:30px}
+ .own{padding:28px 22px!important}
+ .swipe{display:flex!important;flex-direction:row!important;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;margin-left:-18px;margin-right:-18px;padding:4px 18px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .swipe::-webkit-scrollbar{display:none}
+ .swipe>*{flex:0 0 82%!important;scroll-snap-align:center;min-width:0}
+ .swipe .card:hover{transform:none}
+ .hint{display:flex!important}
+ .step{flex-direction:column;align-items:flex-start;gap:14px;padding:24px}
+ .step .n{font-size:34px;width:auto}
+ .step .tag{flex:none;width:100%}
+ .ui{min-height:0;border-radius:16px}
+ .ui-side{display:none}
+ .ui-main{padding:16px 14px}
+ .ui-h{font-size:15px!important}
+ .ui-chips b{font-size:11.5px;padding:6px 9px}
+ .ui-row{padding:11px 10px}
+ .ui-thread div{max-width:90%;font-size:13.5px}
+ .ui-cal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px}
+ .ui-cal>div{flex:0 0 46%;scroll-snap-align:start}
+ .tabs{margin:26px 0 14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .tabs button{flex:none;font-size:13px;padding:10px 14px}
+ .calc .in,.calc .res{flex-basis:100%}
+ .calc .res{padding:24px}
+ .cmp table,.cmp thead,.cmp tbody,.cmp tr,.cmp td{display:block;min-width:0;width:100%}
+ .cmp thead{display:none}
+ .cmp tr{background:#121315;border:1px solid #232528;border-radius:18px;padding:16px 16px 6px;margin-bottom:10px}
+ .cmp td{border:0;padding:0 0 10px}
+ .cmp td:first-child{font-family:Unbounded,sans-serif;font-size:14px;padding-bottom:12px}
+ .cmp td[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6F7174;margin-bottom:3px}
+ .cmp td.mg{background:rgba(255,91,31,.1);border:1px solid rgba(255,91,31,.3);border-radius:12px;padding:10px 12px;margin-bottom:10px;color:#FFE1D3;font-weight:600}
+ .cmp td.mg::before{color:#FF7A45}
+ .pt,.pc,.gc{padding:26px!important;border-radius:24px;flex-basis:100%}
+ .pc .badge{position:static!important;display:inline-block;margin-bottom:14px}
+ .pc ul{grid-template-columns:1fr}
+ .pt .ghost{transform:none!important;margin-top:22px!important;align-self:stretch!important;text-align:center}
+ .pc .btn{display:block;text-align:center}
+ .ngrid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ .ngrid .card{padding:16px 14px;border-radius:16px}
+ .ngrid .card p{display:none}
+ .ngrid .card .u{font-size:13.5px!important;line-height:1.3}
+ .ngrid .card div:last-child{margin-top:8px!important;font-size:12.5px!important}
+ summary{font-size:16px;padding:20px 0}
+ details p{font-size:15px}
+ .final{padding:48px 22px!important;border-radius:26px!important}
+ .final .btn{display:block}
+ .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;gap:8px;padding:8px;border-radius:999px;background:rgba(18,19,21,.82);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 50px rgba(0,0,0,.55);transform:translateY(130%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+ .mbar.show{transform:none}
+ .mbar a{flex:1;text-align:center;padding:14px 10px;font-size:14px}
+ .mbar .tgb{flex:none;width:50px;display:grid;place-items:center;padding:0;border-radius:50%;background:rgba(42,171,238,.15);border:1px solid rgba(42,171,238,.4)}
+ footer{padding-bottom:84px}
+}
+
+</style>
+</head>
+<body>
+<div style="position:relative;overflow-x:clip">
+<div class="glow" aria-hidden="true" style="top:-260px;right:-220px;width:900px;height:900px;background:radial-gradient(circle,rgba(255,91,31,.38) 0%,rgba(211,75,46,.12) 40%,rgba(12,13,14,0) 70%)"></div>
+
+<header class="wrap hdr" style="position:relative;padding-top:26px;padding-bottom:26px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<a href="/magma/" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#F3F1EE"><img src="/magma/img/logo.webp" srcset="/magma/img/logo.webp 1x, /magma/img/logo@2x.webp 2x" width="46" height="46" alt="MAGMA" style="display:block;filter:drop-shadow(0 0 10px rgba(255,91,31,.35))"><span class="u" style="font-weight:800;font-size:21px;letter-spacing:.04em">MAGMA</span><span class="by" style="font-size:12px;color:#9A9C9F;border-left:1px solid #2A2C2F;padding-left:12px">by MIGAL</span></a>
+<nav style="display:flex;gap:26px;flex-wrap:wrap"><a href="#how">Как работает</a><a href="#cabinet">Кабинет</a><a href="#calc">Окупаемость</a><a href="#price">Цена</a><a href="#faq">Вопросы</a></nav>
+<a class="btn" href="#price" style="padding:13px 22px;font-size:14px"><span class="long">Получить 15 лидов</span><span class="short">15 лидов</span></a>
+</header>
+
+<section class="wrap hero" style="padding-top:50px;padding-bottom:90px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:1 1 520px;min-width:0">
+<div style="display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,91,31,.4);background:rgba(255,91,31,.08);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;color:#FFB08C"><span class="dot" style="background:#3FD07F"></span>MAGMA для ниши «Дизайн приложений»</div>
+<h1 style="font-weight:800;font-size:clamp(34px,4.2vw,58px);line-height:1.06;letter-spacing:-.02em;margin-top:26px">Заказчики мобильных приложений ищут дизайнеров в Telegram. MAGMA приведёт их к вам</h1>
+<p class="lead" style="font-size:19px;line-height:1.55;color:#C9C7C3;margin:24px 0 0;max-width:580px">«Нужен UX/UI для приложения», «кто соберёт MVP», «интерфейс не нравится пользователям»: ИИ находит эти запросы в чатах стартапов и предпринимателей и пишет первым.</p>
+<div class="cta" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:30px"><a class="btn" href="#price">Запустить за 49 000 ₽</a><a class="ghost" href="#calc">Посчитать окупаемость</a></div>
+<div class="stats" style="display:flex;flex-wrap:wrap;gap:30px;margin-top:38px">
+<div><div class="u" style="font-size:28px;font-weight:600;color:#FF5B1F">15 лидов</div><div class="muted" style="font-size:13px;margin-top:4px">за 30 дней, гарантия</div></div>
+<div><div class="u" style="font-size:28px;font-weight:600">24/7</div><div class="muted" style="font-size:13px;margin-top:4px">ИИ отвечает без выходных</div></div>
+<div><div class="u" style="font-size:28px;font-weight:600">3 дня</div><div class="muted" style="font-size:13px;margin-top:4px">от брифа до старта</div></div>
+</div></div>
+<div style="flex:1 1 440px;min-width:0"><div class="panel">
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#9A9C9F"><span style="display:flex;gap:8px;align-items:center"><span class="dot" style="background:#FF5B1F"></span>MAGMA · находки в реальном времени</span><span>пример</span></div>
+<div class="feedbox"><div class="feed"><div class="fi"><div class="av">СИ</div><div style="flex:1;min-width:0"><div class="m"><span>Стартапы и фаундеры</span><b>боль 9/10</b></div><div class="t">Ищу дизайнера под мобильное приложение, нужен UX/UI для MVP, бюджет 300к</div></div></div><div class="fi"><div class="av">I</div><div style="flex:1;min-width:0"><div class="m"><span>IT-предприниматели</span><b>боль 8/10</b></div><div class="t">Кто делал дизайн для финтех-приложения? Нужна студия с кейсами</div></div></div><div class="fi"><div class="av">П</div><div style="flex:1;min-width:0"><div class="m"><span>Продакт-менеджеры</span><b>боль 8/10</b></div><div class="t">Retention на онбординге 20%, нужен редизайн флоу</div></div></div><div class="fi"><div class="av">Ф</div><div style="flex:1;min-width:0"><div class="m"><span>Фриланс-заказчики</span><b>боль 7/10</b></div><div class="t">Посоветуйте студию: дизайн + разработка под iOS и Android</div></div></div><div class="fi"><div class="av">СИ</div><div style="flex:1;min-width:0"><div class="m"><span>Стартапы и фаундеры</span><b>боль 9/10</b></div><div class="t">Ищу дизайнера под мобильное приложение, нужен UX/UI для MVP, бюджет 300к</div></div></div><div class="fi"><div class="av">I</div><div style="flex:1;min-width:0"><div class="m"><span>IT-предприниматели</span><b>боль 8/10</b></div><div class="t">Кто делал дизайн для финтех-приложения? Нужна студия с кейсами</div></div></div><div class="fi"><div class="av">П</div><div style="flex:1;min-width:0"><div class="m"><span>Продакт-менеджеры</span><b>боль 8/10</b></div><div class="t">Retention на онбординге 20%, нужен редизайн флоу</div></div></div><div class="fi"><div class="av">Ф</div><div style="flex:1;min-width:0"><div class="m"><span>Фриланс-заказчики</span><b>боль 7/10</b></div><div class="t">Посоветуйте студию: дизайн + разработка под iOS и Android</div></div></div></div></div>
+<div style="margin-top:16px;border-top:1px solid #25272A;padding-top:16px;display:flex;flex-direction:column;gap:8px">
+<div class="msg me" style="animation-delay:.2s">Алина, добрый день!)</div>
+<div class="msg me" style="animation-delay:.9s">Приложение уже в сторе или пока на этапе идеи и прототипа?</div>
+<div class="msg them" style="animation-delay:1.8s">Прототип есть в Фигме, но выглядит сыро, к инвесторам стыдно</div>
+<div class="booked" style="animation-delay:2.7s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M5 12l5 5L20 7"/></svg>Созвон в вашем календаре: чт, 15:00</div>
+</div></div></div>
+</section>
+</div>
+
+<section style="border-top:1px solid #1E2022;border-bottom:1px solid #1E2022;background:#101113"><div class="wrap" style="padding-top:42px;padding-bottom:26px">
+<div class="grid nums" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:30px">
+<div><div class="num">3 800+</div><div class="muted" style="font-size:14px;margin-top:6px">бизнес-чатов под наблюдением</div></div>
+<div><div class="num">17+ млн</div><div class="muted" style="font-size:14px;margin-top:6px">участников в этих чатах</div></div>
+<div><div class="num">20 000+</div><div class="muted" style="font-size:14px;margin-top:6px">сообщений в сутки разбирает ИИ</div></div>
+<div><div class="num" style="color:#FF5B1F">27%</div><div class="muted" style="font-size:14px;margin-top:6px">отвечают на первое сообщение</div></div>
+</div><div style="font-size:12px;color:#6F7174;margin-top:22px">Данные работы MAGMA, декабрь 2026</div></div></section>
+
+
+<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="card own" style="transform:none;padding:44px;text-align:center;border-color:rgba(255,91,31,.35);background:linear-gradient(135deg,rgba(255,91,31,.13),#121315 55%)">
+<div class="k">Знакомо? Дизайн приложений</div>
+<div class="u" style="font-size:clamp(26px,3.2vw,42px);font-weight:700;line-height:1.15;margin:14px auto 0;max-width:900px">Заказчик хочет приложение «как у Uber» за 150 тысяч</div>
+<p style="color:#C9C7C3;font-size:17px;line-height:1.6;margin:16px auto 0;max-width:760px">Клиенты сравнивают вас с фрилансерами с биржи, заявки с Behance нецелевые, а сарафан приносит пару проектов в квартал.</p>
+<p style="color:#F3F1EE;font-size:17px;line-height:1.6;margin:14px auto 0;max-width:760px;font-weight:600">MAGMA приводит тех, кто уже ищет решение и сам написал об этом. Вы общаетесь с людьми, которым нужны прямо сейчас.</p>
+</div></div></section>
+
+<section class="sec"><div class="wrap"><div class="k">Кого находит ИИ</div><h2 style="max-width:900px">Люди, которым нужны вы, уже пишут об этом</h2>
+<div class="grid swipe" style="margin-top:44px"><div class="card"><div class="u" style="font-size:40px;font-weight:800;color:#FF5B1F">01</div><p style="color:#E6E3DF;font-size:17px;font-weight:600;margin-top:14px">Нужен дизайн MVP, чтобы показать инвесторам или запуститься</p></div><div class="card"><div class="u" style="font-size:40px;font-weight:800;color:#FF5B1F">02</div><p style="color:#E6E3DF;font-size:17px;font-weight:600;margin-top:14px">Приложение есть, но пользователи путаются и уходят</p></div><div class="card"><div class="u" style="font-size:40px;font-weight:800;color:#FF5B1F">03</div><p style="color:#E6E3DF;font-size:17px;font-weight:600;margin-top:14px">Дизайнер пропал или сделал красиво, но неудобно</p></div></div>
+<p class="muted" style="margin-top:22px;font-size:15px">Где ищем: чаты стартапов и фаундеров, IT-предпринимателей, продуктовых команд, фриланс-заказчиков.</p></div></section>
+
+<section class="sec" id="how"><div class="wrap"><div class="k">Как работает платформа</div><h2>От сообщения в чате до созвона, без вашего участия</h2>
+<div class="swipe" style="display:flex;flex-direction:column;gap:14px;margin-top:48px"><div class="card step"><div class="n">01</div><div style="flex:1 1 320px;min-width:0"><div class="u" style="font-size:20px;font-weight:600">Слушаем тысячи бизнес-чатов</div><p>Платформа круглосуточно читает открытые чаты, где сидят ваши клиенты: чаты стартапов и фаундеров, IT-предпринимателей, продуктовых команд, фриланс-заказчиков.</p></div><div class="tag">3 800+ чатов и 17+ млн участников уже в работе</div></div><div class="card step"><div class="n">02</div><div style="flex:1 1 320px;min-width:0"><div class="u" style="font-size:20px;font-weight:600">ИИ находит людей с болью</div><p>Claude читает каждое сообщение и оценивает: есть ли у человека задача, которую решаете именно вы. Случайных людей отсеивает.</p></div><div class="tag">Оценка боли от 1 до 10, в базу попадают лучшие</div></div><div class="card step"><div class="n">03</div><div style="flex:1 1 320px;min-width:0"><div class="u" style="font-size:20px;font-weight:600">Пишет как живой человек</div><p>Не рассылка, а личное сообщение: приветствие отдельно, потом 2-3 коротких строки про его дело и один вопрос по делу.</p></div><div class="tag">До 27% отвечают на первое сообщение</div></div><div class="card step"><div class="n">04</div><div style="flex:1 1 320px;min-width:0"><div class="u" style="font-size:20px;font-weight:600">Ведёт диалог и дожимает</div><p>ИИ-менеджер отвечает за пару минут в любое время, выясняет задачу, снимает возражения. Молчунам через день пишет мягкое второе касание.</p></div><div class="tag">Работает 24/7 по вашему брифу и ценам</div></div><div class="card step"><div class="n">05</div><div style="flex:1 1 320px;min-width:0"><div class="u" style="font-size:20px;font-weight:600">Ставит созвон в ваш календарь</div><p>Тёплый лид с полной перепиской попадает в CRM, а встреча в календарь. Вам остаётся провести разговор и закрыть сделку.</p></div><div class="tag">Лид, переписка и время созвона в кабинете</div></div></div><div class="hint" style="display:none;gap:8px;align-items:center;justify-content:center;font-size:12px;color:#6F7174;margin-top:2px">листайте вбок <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div></section>
+
+<section class="sec" id="cabinet"><div class="wrap"><div class="k">Личный кабинет</div><h2 style="max-width:900px">Всё видно. Каждый лид, каждое сообщение</h2>
+<p class="muted" style="font-size:17px;line-height:1.6;max-width:720px;margin:18px 0 0">Отдельный кабинет со своим доступом: кто ответил, кто ждёт ответа, о чём говорят, сколько созвонов назначено. Любой диалог можно забрать себе одной кнопкой.</p>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-pane="inbox">Сообщения</button><button role="tab" aria-selected="false" data-pane="chat">Диалог с клиентом</button><button role="tab" aria-selected="false" data-pane="cal">Календарь встреч</button></div>
+<div class="ui"><div class="ui-side"><i style="background:#FF5B1F;border-radius:50%"></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="ui-main">
+<div class="ui-pane on" data-p="inbox"><div class="ui-h">Сообщения · <span>Дизайн приложений</span></div><div class="ui-chips"><b class="on">Ответили нам 23</b><b class="al">Ждут ответа 1</b><b>Созвон назначен 17</b><b>Молчат 61</b><b>Все 112</b></div><div class="ui-list"><div class="ui-row"><div class="ui-av hot">АБ</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;font-size:14px"><b>Алина Б.</b><span style="color:#8A7F76;font-size:12px">3 мин</span></div><div class="ui-last"><em>Он:</em> Четверг, 16</div><span class="pill ok">созвон назначен</span></div></div><div class="ui-row"><div class="ui-av">ЮБ</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;font-size:14px"><b>Юлия Б.</b><span style="color:#8A7F76;font-size:12px">12 мин</span></div><div class="ui-last"><em>Он:</em> Ищу дизайнера под мобильное приложение, нужен UX/UI для MVP, бюджет 300к</div><span class="pill bad">ждёт ответа</span></div></div><div class="ui-row"><div class="ui-av">АЖ</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;font-size:14px"><b>Анна Ж.</b><span style="color:#8A7F76;font-size:12px">40 мин</span></div><div class="ui-last"><em>Мы:</em> Понимаю) А сейчас это решаете сами или кто-то помогает?</div><span class="pill warm">тёплый</span></div></div><div class="ui-row"><div class="ui-av">АМ</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;font-size:14px"><b>Андрей М.</b><span style="color:#8A7F76;font-size:12px">1 ч</span></div><div class="ui-last"><em>Он:</em> Retention на онбординге 20%, нужен редизайн флоу</div><span class="pill ">ведёт ИИ</span></div></div><div class="ui-row"><div class="ui-av">ЕВ</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;font-size:14px"><b>Елена В.</b><span style="color:#8A7F76;font-size:12px">2 ч</span></div><div class="ui-last"><em>Мы:</em> Понимаю) А сейчас это решаете сами или кто-то помогает?</div><span class="pill warm">тёплый</span></div></div></div></div>
+<div class="ui-pane" data-p="chat"><div class="ui-h" style="font-size:19px">Алина Б. <span style="font-family:Montserrat;font-size:13px;font-weight:500;text-transform:none;letter-spacing:0;color:#9A8F86">· переписку ведёт ИИ</span></div><div class="ui-chips"><b class="on">Созвон назначен</b><b>тёплый</b><b>ЛПР</b></div><div class="ui-thread"><div class="me">Алина, добрый день!)<small>ИИ-менеджер · 10:02</small></div><div class="me">Приложение уже в сторе или пока на этапе идеи и прототипа?<small>ИИ-менеджер · 10:02</small></div><div class="them">Прототип есть в Фигме, но выглядит сыро, к инвесторам стыдно<small>10:19</small></div><div class="me">А какая цель у прототипа: показать инвесторам или сразу запускаться на пользователей?<small>ИИ-менеджер · 10:21</small></div><div class="them">Сначала инвесторам, раунд в феврале<small>10:34</small></div><div class="me">Тогда важны 5-7 ключевых экранов и кликабельный прототип, а не всё приложение. Покажу 2 похожих кейса и сроки. Созвон завтра в 12:00 или в четверг в 16:00?<small>ИИ-менеджер · 10:36</small></div><div class="them">Четверг, 16<small>10:41</small></div><div class="me">Записала на четверг, 16:00 по Москве. Пришлю кейсы до встречи)<small>ИИ-менеджер · 10:42</small></div></div><div class="booked" style="margin-top:14px">Созвон добавлен в календарь</div></div>
+<div class="ui-pane" data-p="cal"><div class="ui-h">Календарь · <span>15-19 декабря</span></div><div class="ui-chips"><b class="on">Неделя</b><b>Встреч 15</b><b>Все назначил ИИ</b></div><div class="ui-cal"><div><div class="d">Пн<b>15</b></div><div class="ui-ev ok"><b>11:30 · Алексей Ф.</b>Проведена</div><div class="ui-ev ok"><b>14:00 · Максим Е.</b>Проведена</div><div class="ui-ev ok"><b>17:00 · Ольга С.</b>Проведена</div></div><div><div class="d">Вт<b>16</b></div><div class="ui-ev"><b>10:00 · Андрей М.</b>Созвон, Zoom</div><div class="ui-ev"><b>12:30 · Елена В.</b>Созвон, Zoom</div><div class="ui-ev"><b>15:30 · Сергей Л.</b>Созвон, Zoom</div></div><div><div class="d">Ср<b>17</b></div><div class="ui-ev"><b>11:30 · Марина Т.</b>Созвон, Zoom</div><div class="ui-ev"><b>14:00 · Роман Д.</b>Созвон, Zoom</div><div class="ui-ev"><b>17:00 · Виктор П.</b>Созвон, Zoom</div></div><div><div class="d">Чт<b>18</b></div><div class="ui-ev"><b>10:00 · Алексей Ф.</b>Созвон, Zoom</div><div class="ui-ev"><b>12:30 · Максим Е.</b>Созвон, Zoom</div><div class="ui-ev"><b>15:30 · Ольга С.</b>Созвон, Zoom</div></div><div><div class="d">Пт<b>19</b></div><div class="ui-ev"><b>11:30 · Андрей М.</b>Созвон, Zoom</div><div class="ui-ev"><b>14:00 · Елена В.</b>Созвон, Zoom</div><div class="ui-ev"><b>17:00 · Сергей Л.</b>Созвон, Zoom</div></div></div></div>
+</div></div>
+<p style="font-size:12px;color:#6F7174;margin-top:12px">Пример кабинета в работе на демо-данных: имена и переписки вымышленные.</p>
+<div class="grid swipe" style="margin-top:36px">
+<div class="card"><div class="u" style="font-size:16px;font-weight:600">Сообщения</div><p>Ответили, ждут ответа, молчат: один переключатель.</p></div>
+<div class="card"><div class="u" style="font-size:16px;font-weight:600">CRM и календарь</div><p>Стадии двигаются сами, созвоны встают в ваш часовой пояс.</p></div>
+<div class="card"><div class="u" style="font-size:16px;font-weight:600">Аналитика</div><p>Написали, прочитали, ответили, квалифицированы. Каждая цифра кликабельна.</p></div>
+<div class="card"><div class="u" style="font-size:16px;font-weight:600">Бриф</div><p>Ваш продукт, цены и ЦА. ИИ продаёт строго по нему.</p></div>
+</div></div></section>
+
+<section class="sec" id="calc"><div class="wrap"><div class="k">Калькулятор окупаемости</div><h2 style="max-width:900px">Сколько вы заработаете на 49 000 ₽</h2>
+<p class="muted" style="font-size:17px;line-height:1.6;max-width:720px;margin:18px 0 40px">Подставьте свои цифры. По умолчанию стоят типичные для ниши «Дизайн приложений» значения.</p>
+<div class="calc">
+<div class="in card" style="transform:none">
+<div class="fld"><label for="c_check">Средний чек <output id="o_check"></output></label><input id="c_check" type="range" min="5000" max="1000000" step="5000" value="400000"></div>
+<div class="fld"><label for="c_conv">Из лида в оплату <output id="o_conv"></output></label><input id="c_conv" type="range" min="1" max="60" step="1" value="12"></div>
+<div class="fld"><label for="c_leads">Лидов за 30 дней <output id="o_leads"></output></label><input id="c_leads" type="range" min="15" max="60" step="1" value="15"></div>
+<div class="fld" style="margin-bottom:0"><label for="c_margin">Маржинальность <output id="o_margin"></output></label><input id="c_margin" type="range" min="10" max="90" step="5" value="40"></div>
+</div>
+<div class="res">
+<div style="font-size:14px;font-weight:600;color:#FFB08C">Возврат на вложения</div>
+<div class="big" id="r_roi" style="margin-top:10px"></div>
+<div style="margin-top:24px">
+<div class="rrow"><span class="muted">Сделок за месяц</span><b id="r_deals"></b></div>
+<div class="rrow"><span class="muted">Выручка</span><b id="r_rev"></b></div>
+<div class="rrow"><span class="muted">Прибыль после оплаты MAGMA</span><b id="r_profit"></b></div>
+<div class="rrow" style="border:0"><span class="muted">Чтобы окупить запуск, хватит</span><b id="r_be" style="color:#FF7A45"></b></div>
+</div>
+<p style="font-size:12px;color:#8A8C8F;margin:18px 0 0;line-height:1.5">Расчёт ориентировочный и зависит от вашей конверсии в продажу. Гарантируем количество лидов, а не сделок.</p>
+</div></div></div></section>
+
+<section class="sec"><div class="wrap"><div class="k">Сравните</div><h2>Менеджер на холодных или MAGMA</h2>
+<div class="cmp" style="overflow-x:auto;margin-top:40px"><table><thead><tr><th></th><th>Менеджер по холодным</th><th class="mg" style="color:#FF7A45">MAGMA</th></tr></thead><tbody>
+<tr><td><b>Стоимость</b></td><td class="muted" data-l="Менеджер">Оклад, процент, налоги, рабочее место</td><td class="mg" data-l="MAGMA">49 000 ₽ за 30 дней, всё включено</td></tr>
+<tr><td><b>Кому пишет</b></td><td class="muted" data-l="Менеджер">По холодной базе, наугад</td><td class="mg" data-l="MAGMA">Тем, кто сам написал о задаче</td></tr>
+<tr><td><b>Скорость ответа</b></td><td class="muted" data-l="Менеджер">В рабочие часы, если не занят</td><td class="mg" data-l="MAGMA">Пара минут, 24/7</td></tr>
+<tr><td><b>Запуск</b></td><td class="muted" data-l="Менеджер">Найм и обучение: 1-2 месяца</td><td class="mg" data-l="MAGMA">3 дня от брифа</td></tr>
+<tr><td><b>Прозрачность</b></td><td class="muted" data-l="Менеджер">Отчёт со слов менеджера</td><td class="mg" data-l="MAGMA">Каждое сообщение видно в кабинете</td></tr>
+<tr><td><b>Гарантия</b></td><td class="muted" data-l="Менеджер">Нет</td><td class="mg" data-l="MAGMA">15 лидов за 30 дней</td></tr>
+</tbody></table></div></div></section>
+
+<section class="sec" id="price"><div class="wrap"><div class="k">Цена</div><h2 style="margin-bottom:40px">Один пакет: 30 дней с гарантией результата</h2><div class="price">
+<div class="pc"><div aria-hidden="true" style="position:absolute;right:-80px;bottom:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,190,.45),rgba(255,214,190,0) 70%)"></div>
+<div style="position:relative"><div style="font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase">Полный запуск · 30 дней</div>
+<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:14px"><div class="u" style="font-weight:800;font-size:clamp(34px,3.4vw,46px);line-height:1">49 000 ₽</div><div style="font-weight:600;font-size:15px;opacity:.8">за 30 дней работы</div></div>
+<ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M5 12l5 5L20 7"/></svg>Поиск клиентов в 3 800+ чатах</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M5 12l5 5L20 7"/></svg>Прогретые аккаунты с прокси</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M5 12l5 5L20 7"/></svg>ИИ-продажник по вашему брифу</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M5 12l5 5L20 7"/></svg>Дожим тех, кто промолчал</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M5 12l5 5L20 7"/></svg>Личный кабинет с CRM</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M5 12l5 5L20 7"/></svg>Созвоны в календарь</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M5 12l5 5L20 7"/></svg>Аналитика и ежедневная сводка</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M5 12l5 5L20 7"/></svg>Гарантия 15 лидов</li></ul>
+<a class="btn" href="https://t.me/migal_vl" target="_blank" rel="noopener" style="margin-top:32px;background:#120A06;color:#FFE6DA">Обсудить запуск в Telegram</a></div></div>
+<div class="gc"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#FF5B1F" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg>
+<div class="u" style="font-weight:600;font-size:26px;line-height:1.2">Гарантия: 15 лидов за 30 дней</div>
+<p style="color:#C9C7C3;line-height:1.65;margin:0;font-size:15px">Если за 30 дней MAGMA приведёт меньше 15 лидов, продолжаем работу без доплаты, пока не доберём.</p>
+<div style="border-top:1px solid #25272A;padding-top:16px;color:#A9A7A3;font-size:14px;line-height:1.6"><b style="color:#F3F1EE">Лид</b> = человек из вашей целевой аудитории, который ответил, подтвердил интерес и передан вам с перепиской или записан на созвон.</div></div>
+</div></div></section>
+
+<section class="sec"><div class="wrap"><div class="k">Другие ниши</div><h2 style="font-size:clamp(24px,2.6vw,34px)">MAGMA работает и для них</h2><div class="chips" style="margin-top:28px"><a href="/magma/fulfillment/">Фулфилмент</a><a href="/magma/cargo/">Карго и ВЭД</a><a href="/magma/marketplaces/">Менеджмент маркетплейсов</a><a href="/magma/seller-content/">Карточки и контент для селлеров</a><a href="/magma/certification/">Сертификация и маркировка</a><a href="/magma/marketing/">Маркетинговые агентства</a><a href="/magma/web/">Разработка сайтов</a><a href="/magma/automation/">Боты, CRM и ИИ-автоматизация</a><a href="/magma/accounting/">Бухгалтерия на аутсорсе</a><a href="/magma/legal/">Юристы для бизнеса</a><a href="/magma/hr/">Подбор персонала и HR</a><a href="/magma/sales/">Построение отделов продаж</a><a href="/magma/finance/">Финансовый директор на аутсорсе</a><a href="/magma/manufacturing/">Контрактное производство</a><a href="/magma/merch/">Мерч, полиграфия и сувениры</a><a href="/magma/video/">Видеопродакшн</a><a href="/magma/producers/">Продюсирование экспертов</a><a href="/magma/branding/">Брендинг и дизайн</a><a href="/magma/logistics/">Грузоперевозки и склады</a><a href="/magma/franchise/">Франшизы</a><a href="/magma/interior/">Дизайн интерьера</a><a href="/magma/consulting/">Бизнес-консалтинг</a><a href="/magma/" style="border-color:#FF5B1F;color:#FF7A45">Все ниши →</a></div></div></section>
+
+<section class="sec" id="faq"><div class="wrap" style="max-width:920px"><div class="k">Вопросы</div><h2 style="margin-bottom:30px">Что обычно спрашивают</h2><details open><summary>Работает в WhatsApp, Instagram или по почте?<span aria-hidden="true">+</span></summary><p>Нет, только Telegram. Ищем клиентов в открытых Telegram-чатах и пишем им в Telegram. Если ваши клиенты не сидят в Telegram, честно скажем об этом до оплаты.</p></details><details><summary>Это же спам?<span aria-hidden="true">+</span></summary><p>Нет. Мы пишем только тем, кто сам рассказал о задаче в открытом чате, и только одному человеку за раз. Первое сообщение короткое и личное, с вопросом по его делу. Кто не ответил, получит максимум два мягких напоминания.</p></details><details><summary>Не заблокируют ли аккаунты?<span aria-hidden="true">+</span></summary><p>Пишем с прогретых аккаунтов со стажем, у каждого свой прокси. Лимиты сообщений и паузы между ними настроены так, чтобы Telegram видел обычного человека. Состояние аккаунтов проверяем каждые 6 часов.</p></details><details><summary>Что от меня нужно?<span aria-hidden="true">+</span></summary><p>Заполнить бриф за 15 минут: что продаёте, кому, за сколько и как выглядит идеальный клиент. Дальше ИИ работает сам, а вы приходите на созвоны с уже тёплыми людьми.</p></details><details><summary>Кто ведёт переписку?<span aria-hidden="true">+</span></summary><p>ИИ-менеджер, обученный на вашем брифе. Отвечает за пару минут, задаёт вопросы, снимает возражения и предлагает созвон. Если человек прямо спросит, бот ли это, ассистент честно скажет, что пишет с помощью ИИ. В любой момент вы можете забрать диалог себе.</p></details><details><summary>Когда первые лиды?<span aria-hidden="true">+</span></summary><p>Обычно в первую неделю. 3 дня уходит на прогрев аккаунтов и настройку под вашу нишу, затем начинаются сообщения.</p></details><details><summary>Что будет после 30 дней?<span aria-hidden="true">+</span></summary><p>Смотрим на цифры вместе: сколько лидов, созвонов и сделок. Если канал окупается, продолжаем и масштабируем.</p></details></div></section>
+
+<section class="sec" style="padding-bottom:110px"><div class="wrap"><div class="final" style="position:relative;border:1px solid rgba(255,91,31,.35);border-radius:32px;padding:70px 32px;text-align:center;background:radial-gradient(ellipse at 50% 120%,rgba(255,91,31,.35),rgba(12,13,14,0) 60%),#111214;overflow:hidden">
+<h2 style="font-weight:800;font-size:clamp(30px,4.2vw,56px);line-height:1.08;max-width:900px;margin:0 auto">Через 3 дня ИИ начнёт искать <span style="color:#FF5B1F">ваших клиентов</span></h2>
+<p style="color:#C9C7C3;font-size:18px;line-height:1.6;margin:22px auto 0;max-width:640px">Напишите нам: за 15 минут разберём вашу нишу и честно скажем, есть ли ваши клиенты в Telegram-чатах.</p>
+<a class="btn" href="https://t.me/migal_vl" target="_blank" rel="noopener" style="margin-top:34px;padding:20px 36px;font-size:17px">Написать в Telegram</a>
+</div></div></section>
+
+<footer style="border-top:1px solid #1E2022"><div class="wrap" style="padding-top:30px;padding-bottom:30px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:#6F7174;font-size:13px"><span>MAGMA by MIGAL · ИИ-лидогенерация в Telegram</span><a href="/" style="color:#6F7174">мигаль.рф</a></div></footer>
+
+<div class="mbar" id="mbar"><a class="btn" href="#price">Получить 15 лидов</a><a class="tgb" href="https://t.me/migal_vl" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg width="22" height="22" viewBox="0 0 24 24" fill="#2AABEE" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13 1.5 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg></a></div>
+<script>
+(function(){
+ var bar=document.getElementById('mbar'), hero=document.querySelector('.hero'), pr=document.getElementById('price');
+ function onScroll(){var y=window.scrollY, h=hero?hero.offsetTop+hero.offsetHeight:600, inPrice=pr&&pr.getBoundingClientRect().top<innerHeight&&pr.getBoundingClientRect().bottom>0;bar.classList.toggle('show',y>h-200&&!inPrice)}
+ addEventListener('scroll',onScroll,{passive:true}); onScroll();
+ if('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches){
+  var els=document.querySelectorAll('.sec h2,.sec .card:not(.swipe .card),.swipe,.panel,.calc,.cmp,.price>div,details,.ui,.final');
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){el.classList.add('rv');io.observe(el)});
+ }
+})();
+(function(){
+ var f=new Intl.NumberFormat('ru-RU');
+ function rub(x){return f.format(Math.round(x))+' ₽'}
+ var ids=['check','conv','leads','margin'];
+ function calc(){
+  var c=+document.getElementById('c_check').value, cv=+document.getElementById('c_conv').value/100,
+      l=+document.getElementById('c_leads').value, m=+document.getElementById('c_margin').value/100, P=49000;
+  document.getElementById('o_check').textContent=rub(c);
+  document.getElementById('o_conv').textContent=Math.round(cv*100)+'%';
+  document.getElementById('o_leads').textContent=l;
+  document.getElementById('o_margin').textContent=Math.round(m*100)+'%';
+  var deals=l*cv, rev=deals*c, profit=rev*m-P, roi=(rev*m-P)/P*100;
+  document.getElementById('r_deals').textContent=(Math.round(deals*10)/10).toString().replace('.',',');
+  document.getElementById('r_rev').textContent=rub(rev);
+  document.getElementById('r_profit').textContent=rub(profit);
+  document.getElementById('r_roi').textContent=(roi>=0?'+':'')+f.format(Math.round(roi))+'%';
+  var be=Math.ceil(P/(c*m)), w=(be%10==1&&be%100!=11)?'сделки':'сделок'; document.getElementById('r_be').textContent=be+' '+w;
+ }
+ ids.forEach(function(k){document.getElementById('c_'+k).addEventListener('input',calc)}); calc();
+ document.querySelectorAll('[data-pane]').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('[data-pane]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+  document.querySelectorAll('.ui-pane').forEach(function(p){p.classList.toggle('on',p.dataset.p===b.dataset.pane)});
+ })});
+})();
+</script>
+</body>
+</html>
