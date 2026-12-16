@@ -111,7 +111,13 @@ th{color:#9A9C9F;font-weight:600}
 .calc .res{flex:1 1 420px;min-width:0;border-radius:24px;padding:34px;background:linear-gradient(150deg,rgba(255,91,31,.18),#121315 70%);border:1px solid rgba(255,91,31,.4)}
 .fld{margin-bottom:26px}
 .fld label{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:12px}
-.fld label output{font-family:Unbounded,sans-serif;color:#FF7A45;font-weight:600}
+.fld label{align-items:center;gap:12px}
+.fld .num{display:inline-flex;align-items:center;gap:4px;font-size:17px;font-family:Unbounded,sans-serif;color:#FF7A45;font-weight:600;white-space:nowrap;
+ border:1px solid rgba(255,122,69,.35);background:rgba(255,91,31,.08);border-radius:12px;padding:6px 12px;transition:border-color .2s,box-shadow .2s;cursor:text}
+.fld .num:hover{border-color:rgba(255,122,69,.7)}
+.fld .num:focus-within{border-color:#FF7A45;box-shadow:0 0 0 3px rgba(255,91,31,.2)}
+.ni{all:unset;font:inherit;color:inherit;text-align:right;width:3ch;min-width:2ch;caret-color:#FF7A45}
+
 input[type=range]{width:100%;accent-color:#FF5B1F;height:28px}
 .big{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(34px,4vw,52px);line-height:1;color:#F3F1EE}
 .rrow{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
@@ -291,7 +297,7 @@ details p{margin:0 0 24px;color:#A9A7A3;font-size:16px;line-height:1.65;max-widt
 
 
 <section class="sec" id="how"><div class="wrap"><div class="k">Как работает платформа</div><h2>От сообщения в чате до созвона, без вашего участия</h2>
-<div class="swipe" style="display:flex;flex-direction:column;gap:14px;margin-top:48px"><div class="card step"><div class="n">01</div><div class="txt"><div class="u" style="font-size:20px;font-weight:600">Слушаем тысячи бизнес-чатов</div><p>Платформа круглосуточно читает открытые чаты, где сидят ваши клиенты: чаты предпринимателей, собственников, IT и digital.</p><div class="tag">3 800+ чатов и 17+ млн участников уже в работе</div></div><div class="demo d1" aria-hidden="true"><div class="bar"><span><span class="live"></span>читаем чаты</span><b>3 800+</b></div><div class="win"><div class="feed"><div class="row"><span>Собственники</span><i>+8 сообщ.</i></div><div class="row"><span>Предприниматели</span><i>+45 сообщ.</i></div><div class="row"><span>Бизнес-чат</span><i>+82 сообщ.</i></div><div class="row"><span>IT для бизнеса</span><i>+29 сообщ.</i></div><div class="row"><span>Предприниматели города</span><i>+66 сообщ.</i></div><div class="row"><span>Бизнес-нетворкинг</span><i>+13 сообщ.</i></div><div class="row"><span>Чат собственников</span><i>+50 сообщ.</i></div><div class="row"><span>Фриланс и заказы</span><i>+87 сообщ.</i></div><div class="row"><span>Собственники</span><i>+8 сообщ.</i></div><div class="row"><span>Предприниматели</span><i>+45 сообщ.</i></div><div class="row"><span>Бизнес-чат</span><i>+82 сообщ.</i></div><div class="row"><span>IT для бизнеса</span><i>+29 сообщ.</i></div><div class="row"><span>Предприниматели города</span><i>+66 сообщ.</i></div><div class="row"><span>Бизнес-нетворкинг</span><i>+13 сообщ.</i></div><div class="row"><span>Чат собственников</span><i>+50 сообщ.</i></div><div class="row"><span>Фриланс и заказы</span><i>+87 сообщ.</i></div></div></div></div></div><div class="card step"><div class="n">02</div><div class="txt"><div class="u" style="font-size:20px;font-weight:600">ИИ находит людей с болью</div><p>Claude читает каждое сообщение и оценивает: есть ли у человека задача, которую решаете именно вы. Случайных людей отсеивает.</p><div class="tag">Оценка боли от 1 до 10, в базу попадают лучшие</div></div><div class="demo d2" aria-hidden="true"><div class="bar"><span>Собственники</span><b>ИИ оценивает</b></div><div class="m"><span class="hl">Кто внедряет amoCRM под отдел продаж? Нужно срочно</span><span class="score">боль 9/10</span></div><div class="who">Попадает в базу. Случайные люди отсеяны.</div></div></div><div class="card step"><div class="n">03</div><div class="txt"><div class="u" style="font-size:20px;font-weight:600">Пишет как живой человек</div><p>Не рассылка, а личное сообщение: приветствие отдельно, потом 2-3 коротких строки про его дело и один вопрос по делу.</p><div class="tag">До 27% отвечают на первое сообщение</div></div><div class="demo" aria-hidden="true"><div class="bar"><span>личное сообщение</span><b>как человек</b></div><div class="dchat"><div class="typing ty1"><i></i><i></i><i></i></div><div class="b me s1">Павел, привет 👋🏻</div><div class="b me s2">Какая CRM сейчас стоит и что больше всего бесит в процессе?</div><div class="b th s3">amoCRM, но менеджеры её не заполняют</div></div></div></div><div class="card step"><div class="n">04</div><div class="txt"><div class="u" style="font-size:20px;font-weight:600">Ведёт диалог и дожимает</div><p>ИИ-менеджер отвечает за пару минут в любое время, выясняет задачу, снимает возражения. Молчунам через день пишет мягкое второе касание.</p><div class="tag">Работает 24/7 по вашему брифу и ценам</div></div><div class="demo" aria-hidden="true"><div class="bar"><span>диалог ведёт ИИ</span><b>24/7</b></div><div class="dchat"><div class="b th s1 rx">amoCRM, но менеджеры её не заполняют</div><div class="typing ty2"><i></i><i></i><i></i></div><div class="b me s4">Понимаю. Давайте покажу, как это решают у похожих компаний, 15 минут. Завтра в 12:00 или в 16:00?</div></div></div></div><div class="card step"><div class="n">05</div><div class="txt"><div class="u" style="font-size:20px;font-weight:600">Ставит созвон в ваш календарь</div><p>Тёплый лид с полной перепиской попадает в CRM, а встреча в календарь. Вам остаётся провести разговор и закрыть сделку.</p><div class="tag">Лид, переписка и время созвона в кабинете</div></div><div class="demo d5" aria-hidden="true"><div class="bar"><span>ваш календарь</span><b>завтра</b></div><div class="cal"><span>11:00</span><div class="slot"></div><span>12:00</span><div class="ev">Созвон · Павел</div><span>13:00</span><div class="slot"></div></div><div class="ok">✓ Лид и переписка в CRM</div></div></div></div><div class="hint" style="display:none;gap:8px;align-items:center;justify-content:center;font-size:12px;color:#6F7174;margin-top:2px">листайте вбок <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div></section>
+<div class="swipe" style="display:flex;flex-direction:column;gap:14px;margin-top:48px"><div class="card step"><div class="n">01</div><div class="txt"><div class="u" style="font-size:20px;font-weight:600">Слушаем тысячи бизнес-чатов</div><p>Платформа круглосуточно читает открытые чаты, где сидят ваши клиенты: чаты предпринимателей, собственников, IT и digital.</p><div class="tag">3 800+ чатов и 17+ млн участников уже в работе</div></div><div class="demo d1" aria-hidden="true"><div class="bar"><span><span class="live"></span>читаем чаты</span><b>3 800+</b></div><div class="win"><div class="feed"><div class="row"><span>Собственники</span><i>+8 сообщ.</i></div><div class="row"><span>Предприниматели</span><i>+45 сообщ.</i></div><div class="row"><span>Бизнес-чат</span><i>+82 сообщ.</i></div><div class="row"><span>IT для бизнеса</span><i>+29 сообщ.</i></div><div class="row"><span>Предприниматели города</span><i>+66 сообщ.</i></div><div class="row"><span>Бизнес-нетворкинг</span><i>+13 сообщ.</i></div><div class="row"><span>Чат собственников</span><i>+50 сообщ.</i></div><div class="row"><span>Фриланс и заказы</span><i>+87 сообщ.</i></div><div class="row"><span>Собственники</span><i>+8 сообщ.</i></div><div class="row"><span>Предприниматели</span><i>+45 сообщ.</i></div><div class="row"><span>Бизнес-чат</span><i>+82 сообщ.</i></div><div class="row"><span>IT для бизнеса</span><i>+29 сообщ.</i></div><div class="row"><span>Предприниматели города</span><i>+66 сообщ.</i></div><div class="row"><span>Бизнес-нетворкинг</span><i>+13 сообщ.</i></div><div class="row"><span>Чат собственников</span><i>+50 сообщ.</i></div><div class="row"><span>Фриланс и заказы</span><i>+87 сообщ.</i></div></div></div></div></div><div class="card step"><div class="n">02</div><div class="txt"><div class="u" style="font-size:20px;font-weight:600">ИИ находит людей с болью</div><p>Claude читает каждое сообщение и оценивает: есть ли у человека задача, которую решаете именно вы. Случайных людей отсеивает.</p><div class="tag">Оценка боли от 1 до 10, в базу попадают лучшие</div></div><div class="demo d2" aria-hidden="true"><div class="bar"><span>Собственники</span><b>ИИ оценивает</b></div><div class="m"><span class="hl">Кто внедряет amoCRM под отдел продаж? Нужно срочно</span><span class="score">боль 9/10</span></div><div class="who">Попадает в базу. Случайные люди отсеяны.</div></div></div><div class="card step"><div class="n">03</div><div class="txt"><div class="u" style="font-size:20px;font-weight:600">Пишет как живой человек</div><p>Не рассылка, а личное сообщение: приветствие отдельно, потом 2-3 коротких строки про его дело и один вопрос по делу.</p><div class="tag">До 27% отвечают на первое сообщение</div></div><div class="demo" aria-hidden="true"><div class="bar"><span>личное сообщение</span><b>как человек</b></div><div class="dchat"><div class="typing ty1"><i></i><i></i><i></i></div><div class="b me s1">Павел, привет 👋🏻</div><div class="b me s2">Какая CRM сейчас стоит и что больше всего бесит в процессе?</div><div class="b th s3">amoCRM, но менеджеры её не заполняют</div></div></div></div><div class="card step"><div class="n">04</div><div class="txt"><div class="u" style="font-size:20px;font-weight:600">Ведёт диалог и дожимает</div><p>ИИ-менеджер отвечает за пару минут в любое время, выясняет задачу, снимает возражения. Молчунам через день пишет мягкое второе касание.</p><div class="tag">Работает 24/7 по вашему брифу и ценам</div></div><div class="demo" aria-hidden="true"><div class="bar"><span>диалог ведёт ИИ</span><b>24/7</b></div><div class="dchat"><div class="b th s1 rx">amoCRM, но менеджеры её не заполняют</div><div class="typing ty2"><i></i><i></i><i></i></div><div class="b me s4">Понимаю. Давайте покажу, как это решают у похожих компаний, 15 минут. Завтра в 12:00 или в 16:00?</div></div></div></div><div class="card step"><div class="n">05</div><div class="txt"><div class="u" style="font-size:20px;font-weight:600">Ставит созвон в ваш календарь</div><p>Тёплый лид с полной перепиской попадает в CRM, а встреча в календарь. Вам остаётся провести разговор и закрыть сделку.</p><div class="tag">Лид, переписка и время созвона в кабинете</div></div><div class="demo d5" aria-hidden="true"><div class="bar"><span>ваш календарь</span><b>завтра</b></div><div class="cal"><span>11:00</span><div class="slot"></div><span>12:00</span><div class="ev">Созвон · Павел</div><span>13:00</span><div class="slot"></div></div><div class="ok">✓ Лид и переписка в CRM</div></div></div></div><div style="display:none;gap:8px;align-items:center;justify-content:center;font-size:12px;color:#6F7174;margin-top:2px">листайте вбок <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div></section>
 
 <section class="sec" id="cabinet"><div class="wrap"><div class="k">Личный кабинет</div><h2 style="max-width:900px">Всё видно. Каждый лид, каждое сообщение</h2>
 <p class="muted" style="font-size:17px;line-height:1.6;max-width:720px;margin:18px 0 0">Отдельный кабинет со своим доступом: кто ответил, кто ждёт ответа, о чём говорят, сколько созвонов назначено. Любой диалог можно забрать себе одной кнопкой.</p>
@@ -309,14 +315,14 @@ details p{margin:0 0 24px;color:#A9A7A3;font-size:16px;line-height:1.65;max-widt
 <div class="card"><div class="u" style="font-size:16px;font-weight:600">Бриф</div><p>Ваш продукт, цены и ЦА. ИИ продаёт строго по нему.</p></div>
 </div></div></section>
 
-<section class="sec" id="calc"><div class="wrap"><div class="k">Калькулятор окупаемости</div><h2 style="max-width:900px">Сколько вы заработаете на 49 000 ₽</h2>
+<section class="sec" id="calc"><div class="wrap"><div class="k">Калькулятор окупаемости</div><h2 style="max-width:900px">Посчитайте окупаемость вложения</h2>
 <p class="muted" style="font-size:17px;line-height:1.6;max-width:720px;margin:18px 0 40px">Подставьте свои цифры. По умолчанию стоят типичные для ниши «Боты, CRM и ИИ-автоматизация» значения.</p>
 <div class="calc">
 <div class="in card" style="transform:none">
-<div class="fld"><label for="c_check">Средний чек <output id="o_check"></output></label><input id="c_check" type="range" min="5000" max="1000000" step="5000" value="90000"></div>
-<div class="fld"><label for="c_conv">Из лида в оплату <output id="o_conv"></output></label><input id="c_conv" type="range" min="1" max="60" step="1" value="20"></div>
-<div class="fld"><label for="c_leads">Лидов за 30 дней <output id="o_leads"></output></label><input id="c_leads" type="range" min="15" max="60" step="1" value="15"></div>
-<div class="fld" style="margin-bottom:0"><label for="c_margin">Маржинальность <output id="o_margin"></output></label><input id="c_margin" type="range" min="10" max="90" step="5" value="40"></div>
+<div class="fld"><label for="c_check">Средний чек <span class="num"><input id="n_check" class="ni" inputmode="numeric" aria-label="Средний чек, число"> ₽</span></label><input id="c_check" type="range" min="5000" max="1000000" step="5000" value="90000"></div>
+<div class="fld"><label for="c_conv">Из лида в оплату <span class="num"><input id="n_conv" class="ni" inputmode="numeric" aria-label="Конверсия, процент">%</span></label><input id="c_conv" type="range" min="1" max="60" step="1" value="20"></div>
+<div class="fld"><label for="c_leads">Лидов за 30 дней <span class="num"><input id="n_leads" class="ni" inputmode="numeric" aria-label="Лидов за 30 дней, число"></span></label><input id="c_leads" type="range" min="15" max="60" step="1" value="15"></div>
+<div class="fld" style="margin-bottom:0"><label for="c_margin">Маржинальность <span class="num"><input id="n_margin" class="ni" inputmode="numeric" aria-label="Маржинальность, процент">%</span></label><input id="c_margin" type="range" min="10" max="90" step="5" value="40"></div>
 </div>
 <div class="res">
 <div style="font-size:14px;font-weight:600;color:#FFB08C">Возврат на вложения</div>
@@ -380,21 +386,39 @@ details p{margin:0 0 24px;color:#A9A7A3;font-size:16px;line-height:1.65;max-widt
  var f=new Intl.NumberFormat('ru-RU');
  function rub(x){return f.format(Math.round(x))+' ₽'}
  var ids=['check','conv','leads','margin'];
+ var vals={};
+ function fit(n){n.style.width=Math.max(2,(n.value||'').length+.5)+'ch'}
+ function g(k){return vals[k]!=null?vals[k]:+document.getElementById('c_'+k).value}
  function calc(){
-  var c=+document.getElementById('c_check').value, cv=+document.getElementById('c_conv').value/100,
-      l=+document.getElementById('c_leads').value, m=+document.getElementById('c_margin').value/100, P=49000;
-  document.getElementById('o_check').textContent=rub(c);
-  document.getElementById('o_conv').textContent=Math.round(cv*100)+'%';
-  document.getElementById('o_leads').textContent=l;
-  document.getElementById('o_margin').textContent=Math.round(m*100)+'%';
-  var deals=l*cv, rev=deals*c, profit=rev*m-P, roi=(rev*m-P)/P*100;
+  ids.forEach(function(k){var n=document.getElementById('n_'+k); if(document.activeElement!==n){n.value=f.format(g(k)); fit(n);}});
+  var c=g('check'), cv=g('conv')/100, l=g('leads'), m=g('margin')/100, P=49000;
+  var deals=l*cv, rev=deals*c, roi=(rev*m-P)/P*100;
   document.getElementById('r_deals').textContent=(Math.round(deals*10)/10).toString().replace('.',',');
   document.getElementById('r_rev').textContent=rub(rev);
-  document.getElementById('r_profit').textContent=rub(profit);
+  document.getElementById('r_profit').textContent=rub(rev*m-P);
   document.getElementById('r_roi').textContent=(roi>=0?'+':'')+f.format(Math.round(roi))+'%';
-  var be=Math.ceil(P/(c*m)), w=(be%10==1&&be%100!=11)?'сделки':'сделок'; document.getElementById('r_be').textContent=be+' '+w;
+  var be=Math.ceil(P/(c*m)), w=(be%10==1&&be%100!=11)?'сделки':'сделок'; document.getElementById('r_be').textContent=(isFinite(be)?be:'—')+' '+w;
  }
- ids.forEach(function(k){document.getElementById('c_'+k).addEventListener('input',calc)}); calc();
+ ids.forEach(function(k){
+  var r=document.getElementById('c_'+k), n=document.getElementById('n_'+k);
+  r.addEventListener('input',function(){delete vals[k]; calc()});
+  // ручной ввод: любое число, ползунок встаёт в ближайшее место своей шкалы
+  n.addEventListener('input',function(){var v=+(n.value.replace(/[^0-9]/g,''))||0; n.value=v?f.format(v):''; fit(n);
+    if(v){r.value=v; vals[k]=v; calc()}});
+  n.addEventListener('blur',function(){if(!n.value){n.value=f.format(+r.value)} fit(n)});
+  n.addEventListener('focus',function(){n.select()});
+  n.closest('.num').addEventListener('click',function(){n.focus()});
+ });
+ calc();
+ // первый ползунок покачивается, пока его не тронули: видно, что его можно тянуть
+ (function(){var r=document.getElementById('c_check'), base=+r.value, st=+r.step||1, span=(+r.max-+r.min)*.08, t0=null, run=true, seen=false;
+  r.addEventListener('pointerdown',function(){run=false}); r.addEventListener('input',function(e){if(e.isTrusted)run=false});
+  document.getElementById('n_check').addEventListener('focus',function(){run=false});
+  new IntersectionObserver(function(es){seen=es[0].isIntersecting},{threshold:.4}).observe(r);
+  function tick(t){ if(!run){return} if(t0!==null&&t-t0>8200){run=false; r.value=base; calc(); return} if(seen){ if(t0===null)t0=t; var k=Math.sin((t-t0)/650);
+     var v=Math.round((base+k*span)/st)*st; if(v!==+r.value){r.value=v; delete vals.check; calc()} } requestAnimationFrame(tick) }
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(function(){requestAnimationFrame(tick)},800);
+ })();
  document.querySelectorAll('[data-pane]').forEach(function(b){b.addEventListener('click',function(){
   document.querySelectorAll('[data-pane]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
   document.querySelectorAll('.ui-pane').forEach(function(p){p.classList.toggle('on',p.dataset.p===b.dataset.pane)});
